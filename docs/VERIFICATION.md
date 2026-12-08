@@ -1,6 +1,6 @@
 # Verification record
 
-Verified locally on December 7, 2026 (Costa Rica), on Windows x64.
+Initial implementation verified locally on December 7, 2026 (Costa Rica), on Windows x64. The frontend redesign has a separate verification scope recorded below.
 
 | Check | Observed result |
 | --- | --- |
@@ -70,3 +70,21 @@ The original challenge email was read and compared against the implementation. A
 An additional clean-archive dependency restore was attempted during the audit. The restricted host denied access to the user's NuGet configuration and npm cache, so that additional clean-install check did not complete. The already completed builds, 37 backend tests, 34 client tests, and recorded E2E result remain the observed functional evidence. No claim of a successful clean dependency installation is made.
 
 The candidate still needs to personally review the assumptions and practice explaining the implementation. No submission message has been sent.
+
+## Frontend redesign — December 7, 2026 (Costa Rica)
+
+The presentation was changed to an editorial banking-terminal layout: ink and orange accents, system serif and monospace typography, operation SVGs, and receipt-style transaction history. Responsive rules cover desktop, tablet, and phone widths. No dependencies or banking rules were changed.
+
+- TypeScript checking and Vite production build passed after the redesign.
+- The 34 client tests passed. These cover monetary parsing/formatting and the HTTP adapter; they do not validate the rendered layout.
+- The API was built with `dotnet build backend/Atm.Api --no-restore`: zero errors and zero warnings. Backend tests were not rerun for this presentation-only change.
+- The API and Vite development server started locally. HTTP checks confirmed `/api/state` responded and Vite served the new UI source at port 5173.
+- The new palette's calculated text contrast ratios were 4.88:1 for the primary button, 5.65:1 for muted text on paper, and 5.49:1 for the headline accent. This is not a full accessibility audit.
+- Earlier attempts were blocked by the restricted host's access to the user's NuGet configuration and Playwright browser cache. A browser download was initially blocked as well. After the execution permissions changed, a workspace-local Chromium Headless Shell was downloaded successfully; no system-wide installation or security settings were changed.
+- The assistant then executed the existing Chromium E2E scenario: **1 passed (4.1 seconds), exit code 0**. Local run metadata recorded `{"status":"passed","failedTests":[]}`. This rerun used fresh, manually managed API/Vite servers on the configured test ports (5081/5174), the already built API, and a temporary runner configuration omitting automatic server startup/teardown. An earlier automatic-server attempt completed the scenario assertions but stalled during teardown; that interrupted command is not counted as the successful run.
+- A separate browser review executed a deposit of 100.00, withdrawal of 25.00, and transfer of 30.00. The rendered result was Checking **45.00**, Savings **30.00**, and three history records, with no page JavaScript errors.
+- Document geometry showed no horizontal overflow at **1440, 1024, 820, 768, 390, and 320 pixels**. Keyboard navigation from the amount field reached the submit button with a visible 3px focus outline.
+- An additional layout-only fixture displayed **999999999.99** balances and a transaction at nine viewport widths, including the 600px breakpoint. Both balances stayed on one line and the document did not overflow. These fixture values were intercepted in the test browser and were not written to the API.
+- The rendered desktop and mobile screenshots were inspected and included in `docs/screenshots/`. They show actual demo operations from the browser review, not the large-value layout fixture.
+
+The redesign's build, client tests, browser scenario, and desktop/mobile review are now complete. Other operating systems, CI, and a clean dependency installation remain outside the verified scope. The candidate still needs to personally review and explain the delivered solution.

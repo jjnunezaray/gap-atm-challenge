@@ -10,6 +10,7 @@ The original coding-challenge email explicitly permits AI assistance and require
 - Reviewed monetary precision, account validation, transfer atomicity, concurrency, and uncertain network outcomes.
 - Prepared execution/verification commands and documentation.
 - Executed the backend tests, TypeScript/production build, and Node client tests; checked configuration/script syntax and reviewed the running interface.
+- Redesigned the frontend's visual identity at the candidate's request using CSS, system fonts, and inline SVGs, with no additional dependencies.
 
 ## Decisions and boundaries
 
@@ -32,3 +33,5 @@ The assistant executed the following checks with .NET SDK 10.0.404 and Node.js v
 The candidate executed the Playwright E2E scenario. The supplied screenshot shows **1 passed**, and the local `.last-run.json` confirms a passed run with no failed tests. The assistant reviewed that evidence rather than claiming to have executed that particular E2E run.
 
 Personal acceptance of the documented assumptions and the explanation exercise remain the candidate's responsibility. Update the verification record when implementation changes require new checks.
+
+After the visual redesign, the assistant reran the production build and the 34 client tests successfully. Initial browser attempts were blocked by host permissions. Once a workspace-local Chromium download became available, the assistant executed the existing E2E scenario successfully (**1 passed, exit code 0**) against manually managed fresh test servers. It also reviewed rendered desktop/mobile screenshots, exercised the three operations, checked keyboard focus and six viewport widths, and used a separate mocked fixture to check maximum-length monetary values at nine widths. The screenshots in `docs/screenshots/` show actual demo operations. See `VERIFICATION.md` for commands, environment workarounds, and scope.

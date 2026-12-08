@@ -2,7 +2,11 @@
 
 A small single-user ATM web application built with **ASP.NET Core / .NET 10** and **React + TypeScript**. It supports deposits, withdrawals, transfers between two accounts, balances, and transaction history. Authentication is intentionally outside the requested scope.
 
-**Verification status:** the .NET build and **37 backend tests** passed; TypeScript checking, the Vite production build, and **34 client tests** passed. The candidate executed the **one browser E2E scenario** successfully, confirmed by the provided output and local results. The assistant also checked the live desktop/mobile interface and the deposit/withdrawal/transfer workflow. See [the verification record](docs/VERIFICATION.md) for commands, evidence, and scope.
+![Everyday ATM desktop interface with account balances, operation form, and receipt-style history](docs/screenshots/desktop.png)
+
+[View the mobile interface](docs/screenshots/mobile.png). The UI uses system fonts, CSS, and small inline SVGs without a component or icon library.
+
+**Verification status:** the .NET build and **37 backend tests** passed; TypeScript checking, the Vite production build, and **34 client tests** passed. After the frontend redesign, the assistant reran the **one browser E2E scenario** successfully and reviewed the rendered desktop/mobile interface. Layout checks included widths from 320 to 1440 pixels and maximum-length monetary values. See [the verification record](docs/VERIFICATION.md) for commands, evidence, and scope.
 
 ## Prerequisites
 
@@ -96,7 +100,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts a fresh API on port **5081** and Vite on **5174**; it refuses to reuse existing servers so the initial state is deterministic. Keep those two ports free. Its single scenario covers deposits, withdrawals, transfers, insufficient funds, invalid precision, history, page reload, a narrow viewport, and a server-committed deposit whose response is lost. HTML results are written to `frontend/playwright-report`.
+Stop any running Vite development server first: Vite allows one development process per project. Playwright starts a fresh API on port **5081** and Vite on **5174**; it refuses to reuse existing servers so the initial state is deterministic. Keep those two ports free. Its single scenario covers deposits, withdrawals, transfers, insufficient funds, invalid precision, history, page reload, a narrow viewport, and a server-committed deposit whose response is lost. HTML results are written to `frontend/playwright-report`.
 
 On Windows, `scripts/Verify.ps1 -EndToEnd` restores dependencies, runs .NET tests, builds the frontend, runs client tests, installs Chromium, and runs the browser test. It stops on failures. Run without `-EndToEnd` to omit browser installation and execution.
 
