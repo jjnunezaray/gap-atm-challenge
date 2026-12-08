@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/TestResults/
+**/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+.tools/
+.downloads/
+verification-results/
+*.user
+*.suo
+.DS_Store
+.env
+.env.*
+!.env.example
