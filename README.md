@@ -201,4 +201,4 @@ Consider SQLite with real transactions if persistence becomes a requirement. Ide
 
 ChatGPT assisted with requirements, design options, source code, tests, documentation, and review. The developer is responsible for understanding the implementation and explaining its technical choices. Executed checks and pending checks are recorded separately; AI-generated code is not evidence that a build or test passed.
 
-See [AI usage](docs/AI_USAGE.md), [verification](docs/VERIFICATION.md), and [the review and explanation guide](docs/REVIEW.md).
+See [AI usage](docs/AI_USAGE.md) and [verification](docs/VERIFICATION.md).
